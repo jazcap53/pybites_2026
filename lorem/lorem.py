@@ -14,6 +14,13 @@ def wiki_lorem_ipsum(article: str = CONTENT, number_of_sentences: int = 5):
     :param number_of_sentences
     :type number_of_sentences: int
     :return: lorem ipsum text (Lorem ipsum is nonsense text used to test layouts for documents or websites)
-    rtype: str
+    :rtype: str
     """
-    pass
+    soup = BeautifulSoup(CONTENT, 'html.parser')
+    words = [word for word in soup.get_text().split(' ')]
+    print(words)
+    return words
+
+
+if __name__ == '__main__':
+    wiki_lorem_ipsum()
